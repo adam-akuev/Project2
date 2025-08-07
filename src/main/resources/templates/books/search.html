@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Search Book</title>
+</head>
+<body>
+
+<form th:method="POST" th:action="@{/books/search}" th:object="${book}">
+    <label for="name">Enter search query: </label>
+    <input type="text" name="startName" id="name">
+    <br />
+    <button type="submit">Search</button>
+
+    <div th:if="${book}">
+        <h2>Найдена книга:</h2>
+        <p><span th:text="${book.toString()}"></span></p>
+        <p th:if="${book.getPerson()}">Книга сейчас у: <span th:text="${book.getPerson()}"></span></p>
+    </div>
+    <div th:unless="${book}">
+        <p>Книга не найдена</p>
+    </div>
+</form>
+
+</body>
+</html>
